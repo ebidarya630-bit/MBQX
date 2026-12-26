@@ -146,8 +146,13 @@
       if(!old) continue;
       const card=document.createElement('a');
       card.className='year-card archive-link';card.dataset.year=w.year;card.href='winner.html?year='+w.year;
-      card.innerHTML='<div class="year-top"><span class="year">'+w.year+'</span><span class="status">برنده اعلام شد</span></div><h3>'+String(w.phone_brand+' '+w.phone_model).replace(/[&<>]/g,'')+'</h3><p>مشاهده پرونده رسمی و گواهی MBQX</p>';
-      old.replaceWith(card);
+      const top=document.createElement('div');top.className='year-top';
+      const year=document.createElement('span');year.className='year';year.textContent=w.year;
+      const badge=document.createElement('span');badge.className='status';badge.textContent='برنده اعلام شد';
+      top.append(year,badge);
+      const title=document.createElement('h3');title.textContent=w.phone_brand+' '+w.phone_model;
+      const note=document.createElement('p');note.textContent='مشاهده پرونده رسمی و گواهی MBQX';
+      card.append(top,title,note);old.replaceWith(card);
     }
   </script>
 </body>
