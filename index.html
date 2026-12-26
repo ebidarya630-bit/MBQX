@@ -19,8 +19,7 @@
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
     .topbar{height:88px;display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px;font-size:23px;direction:ltr}
-    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b9f4dc,#72d9ad);display:grid;place-items:center;box-shadow:0 7px 20px #70cba344;position:relative;overflow:hidden}
-    .brand-mark:before{content:"";width:17px;height:17px;border:3px solid white;border-radius:5px;transform:rotate(45deg);box-shadow:0 0 0 5px #ffffff38}
+    .brand-mark{width:74px;height:44px;object-fit:contain;display:block;background:#fff;border:1px solid #e0f2e8;border-radius:11px;padding:4px;box-shadow:0 7px 20px #70cba322;flex:0 0 auto}
     .brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;font-weight:700;margin-top:-3px}
     .by{font-size:12px;color:var(--muted);font-weight:700;direction:ltr}
     .main-menu{position:relative;z-index:20}
@@ -70,6 +69,9 @@
     footer{border-top:1px solid #e0f1e8;padding:25px 0 32px;color:#9bb2a7;font-size:11px}
     .foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
     .foot strong{color:var(--green);direction:ltr}.foot-links{display:flex;align-items:center;gap:15px}.foot-links a{color:#8aa99a}.foot-links .admin-entry{font-size:10px;opacity:.72}.foot-links a:hover{color:var(--green)}
+
+    .brand-mark{height:44px;width:74px}
+    @media(max-width:700px){.brand-mark{width:64px;height:40px}}
     @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
     @keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes pulse{50%{box-shadow:0 0 0 9px #32b77d08}}
@@ -80,7 +82,7 @@
 </head>
 <body>
   <header class="wrap topbar">
-    <a class="brand" href="#" aria-label="MBQX home"><span class="brand-mark"></span><span>MBQX<small>MOBILE BEST QUALITY</small></span></a>
+    <a class="brand" href="#" aria-label="MBQX home"><img class="brand-mark" src="assets/axt-brand-logo.svg" alt="AXT official logo"><span>MBQX<small>MOBILE BEST QUALITY</small></span></a>
     <div class="by">A BRAND BY <b>AXT</b></div>
     <details class="main-menu">
       <summary class="menu-toggle"><span class="menu-icon">☰</span> منو</summary>
@@ -89,6 +91,8 @@
         <a href="rules.html">قوانین</a>
         <a href="certificate-info.html">گواهی MQX چیست؟</a>
         <a href="faq.html">سوالات متداول</a>
+        <a href="#contact">ارتباطات</a>
+        <a href="https://instagram.com/axt.companyxt" target="_blank" rel="noopener noreferrer">اینستاگرام AXT ↗</a>
       </nav>
     </details>
   </header>
@@ -135,6 +139,8 @@
     </section><section class="section magazine-section wrap" id="magazines"><div class="section-head"><div><div class="section-kicker">MBQX EDITORIAL</div><h2>مجله‌های MBQX</h2></div><div class="section-note">دانش، بررسی و دنیای موبایل</div></div><div class="mag-slider" id="magazineSlider" aria-label="اسلایدر مجله‌های MBQX"><div class="mag-empty">در حال بارگذاری مجله‌ها...</div></div></section>
   </main>
 
+  
+    <section class="section wrap" id="contact" aria-labelledby="contact-title"><div class="section-head"><div><div class="section-kicker">CONTACT & COMMUNITY</div><h2 id="contact-title">ارتباطات</h2></div><div class="section-note">راه ارتباط با MBQX و خانواده AXT</div></div><div class="year-card" style="min-height:0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><h3 style="margin:0 0 6px">اینستاگرام رسمی AXT</h3><p style="font-size:12px;color:#829d90;margin:0">اخبار، اطلاعیه‌ها و پروژه‌های AXT را دنبال کنید.</p></div><a href="https://instagram.com/axt.companyxt" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:13px;background:#eafff3;color:#16865f;font-weight:900;font-size:13px">◎ @axt.companyxt ↗</a></div></section>
   <footer><div class="wrap foot"><span>© 2026 MBQX. All rights reserved.</span><span class="foot-links"><a href="about.html">درباره</a><a href="rules.html">قوانین</a><a href="certificate-info.html">گواهی MQX</a><a href="faq.html">سوالات متداول</a><a class="admin-entry" href="admin.html">ورود ادمین</a></span><span>Created with care by <strong>AXT</strong></span></div></footer>
   <script>
     // MBQX annual selection day: December 27, for the following award year.
