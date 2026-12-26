@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#effff8">
+<title>MBQX Admin — پنل مدیریت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#b9f4dc;--pale:#effff8;--green:#16865f;--deep:#103f32;--line:#dcefe5;--muted:#77958a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0,#d5ffeb,transparent 30%),var(--pale);color:var(--deep);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+.wrap{width:min(980px,calc(100% - 32px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between}.logo{direction:ltr;font-weight:900;letter-spacing:2px;font-size:21px}.logo small{display:block;color:#86a99a;font-size:9px;letter-spacing:3px}.back{font-size:12px;color:var(--green);font-weight:800;text-decoration:none}
+.hero{padding:24px 0 28px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:900;direction:ltr}h1{font-size:clamp(28px,5vw,43px);margin:7px 0}.sub{color:var(--muted);font-size:13px;line-height:2}
+.panel{background:#ffffffd9;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,32px);box-shadow:0 20px 60px #2b815b12;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:800;color:#386b55}input,select,textarea{width:100%;border:1px solid #d8eee2;border-radius:13px;padding:13px 14px;background:#fbfffc;color:var(--deep);font:500 13px Vazirmatn;outline:none}input:focus,select:focus,textarea:focus{border-color:#67c99a;box-shadow:0 0 0 4px #80ddb326}input[type=file]{padding:10px;background:#f8fffb}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}.toggle{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:#f7fff9;font-size:12px;font-weight:800}.hint{font-size:10px;color:#91a99e;line-height:1.8}.row{display:flex;align-items:center;gap:9px}.btn{border:0;border-radius:13px;padding:13px 19px;background:var(--green);color:#fff;font:800 12px Vazirmatn;cursor:pointer;box-shadow:0 9px 22px #16865f24}.btn.secondary{background:#e8fff1;color:var(--green);box-shadow:none;border:1px solid #d5f1e1}.btn:disabled{opacity:.55;cursor:wait}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.status{font-size:12px;color:var(--muted);min-height:24px;margin-top:14px;line-height:1.8}.status.error{color:#bd4d4d}.status.ok{color:#16865f}.section-title{font-size:17px;font-weight:900;margin:0 0 18px}.hidden{display:none!important}.login{max-width:460px;margin:20px auto}.secure-note{background:#f0fff6;border:1px solid #d9f3e4;border-radius:14px;padding:12px;font-size:11px;color:#638a76;line-height:1.9;margin-top:14px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{height:70px}}
+</style></head>
+<body><header class="wrap top"><a class="logo" href="index.html">MBQX<small>ADMIN CONSOLE</small></a><a class="back" href="index.html">بازگشت به سایت ↗</a></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">PRIVATE CONTROL ROOM</div><h1>پنل مدیریت MBQX</h1><p class="sub">ثبت برنده سال، مدیریت تصاویر و صدور گواهی رسمی انتخاب MBQX.</p></section>
+<section class="panel login" id="loginPanel"><h2 class="section-title">ورود مدیر</h2><form id="loginForm" class="grid"><div class="field full"><label for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required placeholder="admin@example.com"></div><div class="field full"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required></div><div class="field full"><button class="btn" type="submit">ورود به پنل</button></div></form><div class="status" id="loginStatus" role="status"></div><div class="secure-note">ورود فقط برای حسابی مجاز است که نقش admin آن در تنظیمات امن Supabase ثبت شده باشد. این صفحه هیچ رمز مدیریتی را داخل کد سایت ذخیره نمی‌کند.</div></section>
+<section class="panel hidden" id="dashboard"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 class="section-title">ثبت و انتشار برنده</h2><button class="btn secondary" id="logoutBtn" type="button">خروج از حساب</button></div>
+<form id="winnerForm">
+<div class="grid">
+<div class="field"><label for="year">۱. انتخاب سال</label><select id="year" required></select></div>
+<div class="field"><label for="brand">برند گوشی</label><input id="brand" required placeholder="مثلاً Samsung"></div>
+<div class="field full"><label for="model">۲. انتخاب / ثبت گوشی</label><input id="model" required placeholder="نام کامل مدل گوشی"></div>
+<div class="field full"><label for="heroImage">۳. تصویر اصلی گوشی (اجباری)</label><input id="heroImage" type="file" accept="image/png,image/jpeg,image/webp,image/avif" required><span class="hint">PNG، JPG، WEBP یا AVIF، حداکثر ۱۰ مگابایت.</span></div>
+<div class="field full"><label for="gallery">۴. گالری تصاویر گوشی (اختیاری)</label><input id="gallery" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple><span class="hint">می‌توانی چند تصویر انتخاب کنی.</span></div>
+<div class="field full"><label class="toggle"><input id="surprise" type="checkbox" checked> ۵. فعال‌سازی انیمیشن ویژه SURPRISE</label></div>
+<div class="field full"><label for="certificateImage">۶. تصویر گواهی رسمی (اجباری)</label><input id="certificateImage" type="file" accept="image/png,image/jpeg,image/webp,image/avif" required></div>
+<div class="field"><label for="certificateCode">۷. کد گواهی</label><div class="row"><input id="certificateCode" required placeholder="MBQX-2028-XXXXXX"><button class="btn secondary" id="generateCode" type="button">تولید خودکار</button></div></div>
+<div class="field"><label for="certificateName">۸. نام گواهی</label><select id="certificateName" required><option value="">انتخاب نام گواهی...</option><option value="__new">ساخت نام جدید...</option></select></div>
+<div class="field full hidden" id="newNameWrap"><label for="newCertificateName">نام جدید گواهی</label><input id="newCertificateName" placeholder="مثلاً MBQX Smartphone of the Year"></div>
+</div>
+<div class="actions"><button class="btn" id="publishBtn" type="submit">۹. انتشار رسمی برنده</button><button class="btn secondary" type="reset">پاک‌کردن فرم</button></div>
+<div class="status" id="publishStatus" role="status"></div>
+</form></section></main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY,MBQX_ASSET_BUCKET} from './mbqx-config.js';
+const supabase=createClient(MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const loginPanel=$('loginPanel'),dashboard=$('dashboard');
+const status=(el,msg,kind='')=>{el.textContent=msg;el.className='status '+kind};
+for(let y=2026;y<=2040;y++)$('year').add(new Option(String(y),String(y)));
+function makeCode(){const bytes=new Uint8Array(5);crypto.getRandomValues(bytes);return 'MBQX-'+$('year').value+'-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}
+$('generateCode').addEventListener('click',()=>$('certificateCode').value=makeCode());
+$('year').addEventListener('change',()=>{if(!$('certificateCode').value||$('certificateCode').value.startsWith('MBQX-'))$('certificateCode').value=makeCode()});
+$('certificateName').addEventListener('change',()=> $('newNameWrap').classList.toggle('hidden',$('certificateName').value!=='__new'));
+async function verifyAdmin(){const {data:{session}}=await supabase.auth.getSession();if(!session)return false;return session.user?.app_metadata?.role==='admin'}
+async function showDashboard(){if(await verifyAdmin()){loginPanel.classList.add('hidden');dashboard.classList.remove('hidden');await loadCertificateNames();return true}return false}
+async function loadCertificateNames(){const {data,error}=await supabase.from('mbqx_certificate_names').select('name').order('name');if(error)return;const sel=$('certificateName');sel.innerHTML='<option value="">انتخاب نام گواهی...</option>';for(const item of data||[])sel.add(new Option(item.name,item.name));sel.add(new Option('ساخت نام جدید...','__new'))}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;status($('loginStatus'),'در حال بررسی اطلاعات ورود...');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){status($('loginStatus'),'ورود ناموفق بود. ایمیل و رمز را بررسی کن.','error')}else if(!(await showDashboard())){await supabase.auth.signOut();status($('loginStatus'),'این حساب دسترسی مدیر ندارد.','error')}btn.disabled=false});
+$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();dashboard.classList.add('hidden');loginPanel.classList.remove('hidden');status($('loginStatus'),'از حساب خارج شدی.','ok')});
+supabase.auth.onAuthStateChange(async(_event,session)=>{if(session){if(!(await showDashboard())){await supabase.auth.signOut();status($('loginStatus'),'این حساب دسترسی مدیر ندارد.','error')}}});
+function safeName(name){return name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'image'}
+async function upload(file,folder){if(!file)return null;if(file.size>10*1024*1024)throw new Error('هر تصویر باید حداکثر ۱۰ مگابایت باشد.');const path=folder+'/'+crypto.randomUUID()+'-'+safeName(file.name);const {error}=await supabase.storage.from(MBQX_ASSET_BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});if(error)throw error;return path}
+$('winnerForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('publishBtn');btn.disabled=true;const out=$('publishStatus');status(out,'در حال بارگذاری تصاویر و ثبت برنده...');try{
+const year=Number($('year').value),brand=$('brand').value.trim(),model=$('model').value.trim();
+const hero=$('heroImage').files[0],cert=$('certificateImage').files[0];if(!hero||!cert)throw new Error('تصویر اصلی گوشی و تصویر گواهی اجباری هستند.');
+let certName=$('certificateName').value;if(certName==='__new'){certName=$('newCertificateName').value.trim();if(!certName)throw new Error('نام جدید گواهی را وارد کن.');const {error:templateError}=await supabase.from('mbqx_certificate_names').upsert({name:certName},{onConflict:'name'});if(templateError)throw templateError}else if(!certName)throw new Error('نام گواهی را انتخاب کن.');
+const featuredPath=await upload(hero,year+'/phone');
+const certificatePath=await upload(cert,year+'/certificate');
+const galleryFiles=Array.from($('gallery').files||[]);const galleryPaths=[];for(const file of galleryFiles)galleryPaths.push(await upload(file,year+'/gallery'));
+const code=$('certificateCode').value.trim()||makeCode();
+const payload={year,phone_brand:brand,phone_model:model,featured_image_path:featuredPath,gallery_image_paths:galleryPaths,surprise_enabled:$('surprise').checked,certificate_name:certName,certificate_code:code,certificate_image_path:certificatePath,published:true,published_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+const {error}=await supabase.from('mbqx_winners').upsert(payload,{onConflict:'year'});if(error)throw error;
+status(out,'برنده سال '+year+' با موفقیت منتشر شد! صفحه برنده و گواهی اکنون در سایت قابل مشاهده‌اند.','ok');
+}catch(err){status(out,err.message||'خطایی هنگام انتشار رخ داد.','error')}finally{btn.disabled=false}});
+$('year').value='2026';$('certificateCode').value=makeCode();
+</script></body></html>
