@@ -53,7 +53,7 @@
     .section-note{font-size:12px;color:#91a99e}
     .years{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .year-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:23px 23px 21px;min-height:165px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
-    .year-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #328b6417;border-color:#b8ebd1}
+    .year-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #328b6417;border-color:#b8ebd1}.archive-link{display:block;cursor:pointer}.archive-link:focus-visible{outline:3px solid #16865f;outline-offset:4px}
     .year-card:after{content:attr(data-year);position:absolute;left:14px;bottom:-27px;font-size:78px;font-weight:900;color:#f0faf4;line-height:1;direction:ltr;z-index:0}
     .year-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
     .year{font-size:31px;font-weight:900;color:#1c7855;direction:ltr}
@@ -103,10 +103,10 @@
         <div class="section-note">انتخاب سالانه MBQX</div>
       </div>
       <div class="years">
-        <article class="year-card" data-year="2026">
+        <a class="year-card archive-link" data-year="2026" href="archive-2026.html" aria-label="باز کردن آرشیو بهترین گوشی سال ۲۰۲۶">
           <div class="year-top"><span class="year">2026</span><span class="status">آرشیو</span></div>
           <h3>بهترین گوشی سال</h3><p>نتیجه این دوره هنوز ثبت نشده است.</p>
-        </article>
+        </a>
         <article class="year-card" data-year="2027">
           <div class="year-top"><span class="year">2027</span><span class="status">به‌زودی</span></div>
           <h3>بهترین گوشی سال</h3><p>پرونده انتخاب این سال در انتظار تکمیل است.</p>
