@@ -87,31 +87,27 @@ h1{font-size:clamp(30px,7vw,62px);line-height:1.2;margin:16px 0 12px;font-weight
     </div>
   </section>
 </main>
-<script>
-const waiting=document.getElementById('waiting');
-const reveal=document.getElementById('reveal');
-const counter=document.getElementById('counter');
-let remaining=10;
-const timer=setInterval(()=>{
-  remaining--;
-  counter.textContent=remaining;
-  counter.classList.remove('tick'); void counter.offsetWidth; counter.classList.add('tick');
-  if(remaining<=0){clearInterval(timer);waiting.classList.add('hidden');reveal.classList.add('show');celebrate();}
-},1000);
-function celebrate(){
-  const colors=['#16865b','#75dca1','#ffffff','#b0f2c8','#f4c95d','#83d9ef'];
-  for(let i=0;i<100;i++){
-    const piece=document.createElement('i');piece.className='confetti';
-    piece.style.left=Math.random()*100+'vw';
-    piece.style.background=colors[i%colors.length];
-    piece.style.setProperty('--dur',(3+Math.random()*3)+'s');
-    piece.style.setProperty('--drift',(Math.random()*240-120)+'px');
-    piece.style.setProperty('--rot',(Math.random()*360)+'deg');
-    piece.style.animationDelay=(Math.random()*.8)+'s';
-    document.body.appendChild(piece);
-    setTimeout(()=>piece.remove(),7000);
-  }
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY,MBQX_ASSET_BUCKET} from './mbqx-config.js';
+const db=createClient(MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY);
+const waiting=document.getElementById('waiting'),reveal=document.getElementById('reveal'),counter=document.getElementById('counter');
+const {data:winner}=await db.from('mbqx_winners').select('*').eq('year',2026).eq('published',true).maybeSingle();
+if(winner){
+  reveal.querySelector('h2').textContent=winner.phone_brand+' '+winner.phone_model+'، بهترین گوشی سال ۲۰۲۶';
+  reveal.querySelector('p').textContent='برنده رسمی MBQX در سال ۲۰۲۶ معرفی شد. پرونده کامل، تصاویر و گواهی یکتای این انتخاب را مشاهده کن.';
+  reveal.querySelector('.tag').textContent='OFFICIAL 2026 WINNER REVEALED';
+  const image=document.createElement('img');
+  image.src=db.storage.from(MBQX_ASSET_BUCKET).getPublicUrl(winner.featured_image_path).data.publicUrl;
+  image.alt=winner.phone_model;
+  image.style.cssText='display:block;width:min(100%,420px);max-height:300px;object-fit:contain;margin:24px auto;border-radius:22px;box-shadow:0 15px 40px #16865b22';
+  reveal.querySelector('.star').after(image);
+  const link=document.createElement('a');link.className='action primary';link.href='winner.html?year=2026';link.textContent='مشاهده پرونده برنده و گواهی';reveal.querySelector('.actions').prepend(link);
+  if(!winner.surprise_enabled){reveal.querySelector('.surprise').classList.add('hidden');reveal.querySelector('.star').classList.add('hidden');reveal.style.animation='none';}
 }
+let remaining=10;
+const timer=setInterval(()=>{remaining--;counter.textContent=remaining;counter.classList.remove('tick');void counter.offsetWidth;counter.classList.add('tick');if(remaining<=0){clearInterval(timer);waiting.classList.add('hidden');reveal.classList.add('show');if(!winner||winner.surprise_enabled)celebrate();}},1000);
+function celebrate(){const colors=['#16865b','#75dca1','#ffffff','#b0f2c8','#f4c95d','#83d9ef'];for(let i=0;i<100;i++){const piece=document.createElement('i');piece.className='confetti';piece.style.left=Math.random()*100+'vw';piece.style.background=colors[i%colors.length];piece.style.setProperty('--dur',(3+Math.random()*3)+'s');piece.style.setProperty('--drift',(Math.random()*240-120)+'px');piece.style.setProperty('--rot',(Math.random()*360)+'deg');piece.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(piece);setTimeout(()=>piece.remove(),7000);}}
 </script>
 </body>
 </html>
