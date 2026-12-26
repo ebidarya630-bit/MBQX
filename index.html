@@ -72,6 +72,16 @@
 
     .brand-mark{height:44px;width:74px}
     @media(max-width:700px){.brand-mark{width:64px;height:40px}}
+
+    .award-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .award-card{min-height:112px;padding:20px 21px;border:1px solid #dcefe5;border-radius:20px;background:#ffffffd9;box-shadow:0 12px 32px #2b815b08;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .2s,border-color .2s}
+    .award-card:hover{transform:translateY(-3px);border-color:#a9e5c7}
+    .award-card>span{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#16865f;direction:ltr;text-align:right}
+    .award-card h3{font-size:15px;line-height:1.8;margin:0;color:#183b30}
+    .award-card p{margin:0;font-size:11px;color:#77958a}
+    .award-card.featured{background:linear-gradient(135deg,#e4fff0,#fff);border-color:#a9e5c7}
+    @media(max-width:700px){.award-grid{grid-template-columns:1fr 1fr}.award-card{min-height:105px;padding:15px}.award-card h3{font-size:13px}}
+    @media(max-width:420px){.award-grid{grid-template-columns:1fr}}
     @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
     @keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes pulse{50%{box-shadow:0 0 0 9px #32b77d08}}
@@ -136,7 +146,25 @@
           <h3>بهترین گوشی سال</h3><p>برنده در زمان اعلام رسمی معرفی خواهد شد.</p>
         </article>
       </div>
-    </section><section class="section magazine-section wrap" id="magazines"><div class="section-head"><div><div class="section-kicker">MBQX EDITORIAL</div><h2>مجله‌های MBQX</h2></div><div class="section-note">دانش، بررسی و دنیای موبایل</div></div><div class="mag-slider" id="magazineSlider" aria-label="اسلایدر مجله‌های MBQX"><div class="mag-empty">در حال بارگذاری مجله‌ها...</div></div></section>
+    </section><section class="section wrap" id="award-categories" aria-labelledby="award-categories-title">
+  <div class="section-head">
+    <div><div class="section-kicker">THE MBQX AWARDS</div><h2 id="award-categories-title">دسته‌بندی جوایز MBQX</h2></div>
+    <div class="section-note">۱۰ عنوان رسمی انتخاب سالانه</div>
+  </div>
+  <div class="award-grid">
+    <article class="award-card"><span>01</span><h3>بهترین فیلم‌برداری</h3></article>
+    <article class="award-card"><span>02</span><h3>بهترین گوشی تاشو</h3></article>
+    <article class="award-card featured"><span>03 · GRAND AWARD</span><h3>بهترین گوشی سال</h3><p>جایزه اصلی MBQX</p></article>
+    <article class="award-card"><span>04</span><h3>زیباترین گوشی</h3></article>
+    <article class="award-card"><span>05</span><h3>بهترین عکاسی</h3></article>
+    <article class="award-card"><span>06</span><h3>بزرگ‌ترین نمایشگر</h3></article>
+    <article class="award-card"><span>07</span><h3>بهترین باتری</h3></article>
+    <article class="award-card"><span>08</span><h3>کمترین تغییر نسبت به نسل قبل</h3></article>
+    <article class="award-card"><span>09</span><h3>بیشترین تغییر نسبت به نسل قبل</h3></article>
+    <article class="award-card"><span>10</span><h3>اقتصادی‌ترین و بهترین ارزش خرید</h3></article>
+  </div>
+</section>
+<section class="section magazine-section wrap" id="magazines"><div class="section-head"><div><div class="section-kicker">MBQX EDITORIAL</div><h2>مجله‌های MBQX</h2></div><div class="section-note">دانش، بررسی و دنیای موبایل</div></div><div class="mag-slider" id="magazineSlider" aria-label="اسلایدر مجله‌های MBQX"><div class="mag-empty">در حال بارگذاری مجله‌ها...</div></div></section>
   </main>
 
   
