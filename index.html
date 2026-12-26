@@ -23,6 +23,13 @@
     .brand-mark:before{content:"";width:17px;height:17px;border:3px solid white;border-radius:5px;transform:rotate(45deg);box-shadow:0 0 0 5px #ffffff38}
     .brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;font-weight:700;margin-top:-3px}
     .by{font-size:12px;color:var(--muted);font-weight:700;direction:ltr}
+    .main-menu{position:relative;z-index:20}
+    .menu-toggle{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #d5efdf;border-radius:14px;background:#ffffffc9;color:var(--green);font:800 12px Vazirmatn;box-shadow:0 6px 18px #328b6409}
+    .menu-toggle::-webkit-details-marker{display:none}
+    .menu-icon{font-size:17px;line-height:1}
+    .menu-list{position:absolute;top:calc(100% + 10px);right:0;width:220px;padding:8px;background:#fffffffa;border:1px solid #d9f0e3;border-radius:18px;box-shadow:0 18px 45px #246b4a1c;display:grid;gap:3px;backdrop-filter:blur(16px)}
+    .menu-list a{padding:11px 12px;border-radius:11px;color:#527c68;font-size:12px;font-weight:700;transition:.2s}
+    .menu-list a:hover,.menu-list a:focus-visible{background:#edfff4;color:var(--green);outline:none}
     .by b{color:var(--green);letter-spacing:1px}
     .hero{padding:42px 0 76px;text-align:center;position:relative}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #ccefe0;background:#ffffffa8;padding:8px 15px;border-radius:999px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px;direction:ltr;animation:fadeUp .8s both}
@@ -75,6 +82,15 @@
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="MBQX home"><span class="brand-mark"></span><span>MBQX<small>MOBILE BEST QUALITY</small></span></a>
     <div class="by">A BRAND BY <b>AXT</b></div>
+    <details class="main-menu">
+      <summary class="menu-toggle"><span class="menu-icon">☰</span> منو</summary>
+      <nav class="menu-list" aria-label="منوی اصلی">
+        <a href="about.html">درباره MBQX</a>
+        <a href="rules.html">قوانین</a>
+        <a href="certificate-info.html">گواهی MQX چیست؟</a>
+        <a href="faq.html">سوالات متداول</a>
+      </nav>
+    </details>
   </header>
 
   <main>
@@ -86,14 +102,14 @@
 
       <div class="count-card" aria-label="Countdown to the 2028 MBQX awards">
         <div class="count-label">NEXT BIG REVEAL</div>
-        <div class="count-title">تا انتخاب بهترین گوشی سال ۲۰۲۸</div>
+        <div class="count-title" id="countTitle">تا انتخاب بهترین گوشی سال ۲۰۲۸</div>
         <div class="timer">
           <div class="time-unit"><div class="number" id="days">---</div><div class="unit">روز</div></div>
           <div class="time-unit"><div class="number" id="hours">--</div><div class="unit">ساعت</div></div>
           <div class="time-unit"><div class="number" id="minutes">--</div><div class="unit">دقیقه</div></div>
           <div class="time-unit"><div class="number" id="seconds">--</div><div class="unit">ثانیه</div></div>
         </div>
-        <p class="target">COUNTING DOWN TO <strong>JANUARY 1, 2028</strong></p>
+        <p class="target">ANNUAL SELECTION DAY: <strong id="targetDate">DECEMBER 27, 2027</strong></p>
       </div>
     </section>
 
@@ -119,21 +135,34 @@
     </section><section class="section magazine-section wrap" id="magazines"><div class="section-head"><div><div class="section-kicker">MBQX EDITORIAL</div><h2>مجله‌های MBQX</h2></div><div class="section-note">دانش، بررسی و دنیای موبایل</div></div><div class="mag-slider" id="magazineSlider" aria-label="اسلایدر مجله‌های MBQX"><div class="mag-empty">در حال بارگذاری مجله‌ها...</div></div></section>
   </main>
 
-  <footer><div class="wrap foot"><span>© 2026 MBQX. All rights reserved.</span><span class="foot-links"><a href="rules.html">قوانین و اعتبار گواهی</a><a class="admin-entry" href="admin.html">ورود ادمین</a></span><span>Created with care by <strong>AXT</strong></span></div></footer>
+  <footer><div class="wrap foot"><span>© 2026 MBQX. All rights reserved.</span><span class="foot-links"><a href="about.html">درباره</a><a href="rules.html">قوانین</a><a href="certificate-info.html">گواهی MQX</a><a href="faq.html">سوالات متداول</a><a class="admin-entry" href="admin.html">ورود ادمین</a></span><span>Created with care by <strong>AXT</strong></span></div></footer>
   <script>
-    // First MBQX countdown is intentionally set to 2028, not 2027.
-    const target = new Date('2028-01-01T00:00:00').getTime();
+    // MBQX annual selection day: December 27, for the following award year.
     const ids = {days:document.getElementById('days'),hours:document.getElementById('hours'),minutes:document.getElementById('minutes'),seconds:document.getElementById('seconds')};
     const pad = n => String(n).padStart(2,'0');
-    function updateCountdown(){
-      let left = Math.max(0,target-Date.now());
-      const days=Math.floor(left/86400000); left%=86400000;
-      const hours=Math.floor(left/3600000); left%=3600000;
-      const minutes=Math.floor(left/60000); const seconds=Math.floor((left%60000)/1000);
-      ids.days.textContent=String(days).padStart(3,'0');
-      ids.hours.textContent=pad(hours); ids.minutes.textContent=pad(minutes); ids.seconds.textContent=pad(seconds);
+    function getNextSelection(){
+      const now=new Date();
+      let eventYear=now.getFullYear();
+      let target=new Date(eventYear,11,27,0,0,0,0);
+      if(now.getTime()>=target.getTime()){
+        eventYear++;
+        target=new Date(eventYear,11,27,0,0,0,0);
+      }
+      return {target,eventYear,awardYear:eventYear+1};
     }
-    updateCountdown(); setInterval(updateCountdown,1000);
+    function updateCountdown(){
+      const {target,eventYear,awardYear}=getNextSelection();
+      let left=Math.max(0,target.getTime()-Date.now());
+      const days=Math.floor(left/86400000);left%=86400000;
+      const hours=Math.floor(left/3600000);left%=3600000;
+      const minutes=Math.floor(left/60000);const seconds=Math.floor((left%60000)/1000);
+      ids.days.textContent=String(days).padStart(3,'0');
+      ids.hours.textContent=pad(hours);ids.minutes.textContent=pad(minutes);ids.seconds.textContent=pad(seconds);
+      document.getElementById('countTitle').textContent='تا انتخاب بهترین گوشی سال '+awardYear;
+      document.getElementById('targetDate').textContent='DECEMBER 27, '+eventYear;
+      document.querySelector('.count-card').setAttribute('aria-label','Countdown to the '+awardYear+' MBQX awards');
+    }
+    updateCountdown();setInterval(updateCountdown,1000);
   </script>
 
   <script type="module">
