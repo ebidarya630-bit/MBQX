@@ -159,6 +159,9 @@
     slider.replaceChildren();
     if(!magazines?.length){const empty=document.createElement('div');empty.className='mag-empty';empty.textContent='هنوز مجله‌ای منتشر نشده است.';slider.append(empty)}
     for(const m of magazines||[]){const a=document.createElement('a');a.className='mag-card';a.href='magazine.html?id='+encodeURIComponent(m.id);const img=document.createElement('img');img.loading='lazy';img.src=db.storage.from('mbqx-assets').getPublicUrl(m.cover_image_path).data.publicUrl;img.alt=m.title;const body=document.createElement('div');body.className='mag-card-body';const h=document.createElement('h3');h.textContent=m.title;const p=document.createElement('p');p.textContent=m.description;const code=document.createElement('span');code.className='mag-code';code.textContent=m.magazine_code;body.append(h,p,code);a.append(img,body);slider.append(a)}
+    const magazineCards=Array.from(slider.querySelectorAll('.mag-card'));let magazineIndex=0,magazineTimer;
+    const startMagazineSlider=()=>{if(magazineCards.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearInterval(magazineTimer);magazineTimer=setInterval(()=>{magazineIndex=(magazineIndex+1)%magazineCards.length;magazineCards[magazineIndex].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})},4500)};
+    slider.addEventListener('pointerenter',()=>clearInterval(magazineTimer));slider.addEventListener('pointerleave',startMagazineSlider);slider.addEventListener('touchstart',()=>clearInterval(magazineTimer),{passive:true});startMagazineSlider();
   </script>
 </body>
 </html>
