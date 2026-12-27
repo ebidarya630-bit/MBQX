@@ -97,6 +97,7 @@
     @media(max-width:700px){.foot-links{flex-wrap:wrap;justify-content:center}.topbar{height:74px}.hero{padding:35px 0 60px}h1{letter-spacing:-2px}.count-card{padding:25px 15px 22px;border-radius:24px}.timer{gap:7px}.time-unit{padding:15px 4px 11px;border-radius:15px}.unit{font-size:10px}.years{grid-template-columns:1fr}.year-card{min-height:145px}.section-head{align-items:start;flex-direction:column;gap:6px}.foot{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="assets/mbqx-responsive.css">
 </head>
 <body>
   <header class="wrap topbar">
@@ -265,5 +266,6 @@
     const startMagazineSlider=()=>{if(magazineCards.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearInterval(magazineTimer);magazineTimer=setInterval(()=>{magazineIndex=(magazineIndex+1)%magazineCards.length;magazineCards[magazineIndex].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})},4500)};
     slider.addEventListener('pointerenter',()=>clearInterval(magazineTimer));slider.addEventListener('pointerleave',startMagazineSlider);slider.addEventListener('touchstart',()=>clearInterval(magazineTimer),{passive:true});startMagazineSlider();
   </script>
+  <script src="assets/mbqx-language.js"></script>
 </body>
 </html>
