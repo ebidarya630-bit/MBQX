@@ -9,7 +9,7 @@ const db=createClient(MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY),params=ne
 const names={best_videography:'بهترین فیلم‌برداری',best_foldable:'بهترین گوشی تاشو',most_beautiful:'زیباترین گوشی',best_photography:'بهترین عکاسی',best_large_display:'بهترین گوشی با نمایشگر بزرگ',best_battery:'بهترین باتری',least_generation_change:'کمترین تغییر نسبت به نسل قبل',most_generation_change:'بیشترین تغییر نسبت به نسل قبل',best_value:'اقتصادی‌ترین و بهترین ارزش خرید',phone_of_year:'بهترین گوشی سال'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=p=>db.storage.from(MBQX_ASSET_BUCKET).getPublicUrl(p).data.publicUrl;
-if(!/^20\\d{2}$/.test(year||'')){root.innerHTML='<h1>سال نامعتبر است.</h1>'}
+if(!/^20\d{2}$/.test(year||'')){root.innerHTML='<h1>سال نامعتبر است.</h1>'}
 else{
  let q=db.from('mbqx_winners').select('*').eq('year',Number(year)).eq('published',true);
  if(category&&names[category])q=q.eq('award_category',category);
