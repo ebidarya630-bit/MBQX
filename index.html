@@ -133,7 +133,7 @@
         <div class="section-note">انتخاب سالانه MBQX</div>
       </div>
       <div class="years">
-        <a class="year-card archive-link" data-year="2026" href="archive-2026.html" aria-label="باز کردن آرشیو بهترین گوشی سال ۲۰۲۶">
+        <a class="year-card archive-link" data-year="2026" href="winner.html?year=2026" aria-label="باز کردن آرشیو بهترین گوشی سال ۲۰۲۶">
           <div class="year-top"><span class="year">2026</span><span class="status">آرشیو</span></div>
           <h3>بهترین گوشی سال</h3><p>نتیجه این دوره هنوز ثبت نشده است.</p>
         </a>
@@ -216,7 +216,7 @@
       const note=document.createElement('p');note.textContent='مشاهده برنده‌ها و گواهی‌های رسمی MBQX';card.append(top,title,note);old.replaceWith(card);
     }
     const categoryNames={best_videography:'بهترین فیلم‌برداری',best_foldable:'بهترین گوشی تاشو',most_beautiful:'زیباترین گوشی',best_photography:'بهترین عکاسی',best_large_display:'بهترین گوشی با نمایشگر بزرگ',best_battery:'بهترین باتری',least_generation_change:'کمترین تغییر نسبت به نسل قبل',most_generation_change:'بیشترین تغییر نسبت به نسل قبل',best_value:'اقتصادی‌ترین و بهترین ارزش خرید',phone_of_year:'بهترین گوشی سال'};
-    for(const w of winners||[]){const card=document.querySelector('.award-card[data-category="'+w.award_category+'"]');if(!card)continue;const p=document.createElement('p');p.textContent=w.phone_brand+' '+w.phone_model;card.append(p);card.href='winner.html?year='+w.year+'&category='+encodeURIComponent(w.award_category);}
+    for(const w of winners||[]){if(Number(w.year)!==2026)continue;const card=document.querySelector('.award-card[data-category="'+w.award_category+'"]');if(!card)continue;const p=document.createElement('p');p.textContent=w.phone_brand+' '+w.phone_model;card.append(p);card.href='winner.html?year='+w.year+'&category='+encodeURIComponent(w.award_category);}
     const slider=document.getElementById('magazineSlider');
     const {data:magazines}=await db.from('mbqx_magazines').select('id,title,magazine_code,description,cover_image_path').eq('published',true).order('created_at',{ascending:false});
     slider.replaceChildren();
