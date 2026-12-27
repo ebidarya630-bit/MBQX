@@ -58,6 +58,7 @@ h1{font-size:clamp(30px,7vw,62px);line-height:1.2;margin:16px 0 12px;font-weight
 @media(max-width:520px){.brand{top:22px;left:18px}.back{top:17px;right:16px}.stage{padding-top:55px}.orb{width:72px;height:72px;border-radius:23px}.count-wrap{padding:18px 20px}.surprise{letter-spacing:-2px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+  <link rel="stylesheet" href="assets/mbqx-responsive.css">
 </head>
 <body>
 <a class="back" href="index.html">← بازگشت به MBQX</a>
@@ -109,5 +110,6 @@ let remaining=10;
 const timer=setInterval(()=>{remaining--;counter.textContent=remaining;counter.classList.remove('tick');void counter.offsetWidth;counter.classList.add('tick');if(remaining<=0){clearInterval(timer);waiting.classList.add('hidden');reveal.classList.add('show');if(!winner||winner.surprise_enabled)celebrate();}},1000);
 function celebrate(){const colors=['#16865b','#75dca1','#ffffff','#b0f2c8','#f4c95d','#83d9ef'];for(let i=0;i<100;i++){const piece=document.createElement('i');piece.className='confetti';piece.style.left=Math.random()*100+'vw';piece.style.background=colors[i%colors.length];piece.style.setProperty('--dur',(3+Math.random()*3)+'s');piece.style.setProperty('--drift',(Math.random()*240-120)+'px');piece.style.setProperty('--rot',(Math.random()*360)+'deg');piece.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(piece);setTimeout(()=>piece.remove(),7000);}}
 </script>
+  <script src="assets/mbqx-language.js"></script>
 </body>
 </html>
