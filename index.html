@@ -22,13 +22,21 @@
     .brand-mark{width:74px;height:44px;object-fit:contain;display:block;background:#fff;border:1px solid #e0f2e8;border-radius:11px;padding:4px;box-shadow:0 7px 20px #70cba322;flex:0 0 auto}
     .brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;font-weight:700;margin-top:-3px}
     .by{font-size:12px;color:var(--muted);font-weight:700;direction:ltr}
-    .main-menu{position:relative;z-index:20}
-    .menu-toggle{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #d5efdf;border-radius:14px;background:#ffffffc9;color:var(--green);font:800 12px Vazirmatn;box-shadow:0 6px 18px #328b6409}
-    .menu-toggle::-webkit-details-marker{display:none}
-    .menu-icon{font-size:17px;line-height:1}
-    .menu-list{position:absolute;top:calc(100% + 10px);right:0;width:220px;padding:8px;background:#fffffffa;border:1px solid #d9f0e3;border-radius:18px;box-shadow:0 18px 45px #246b4a1c;display:grid;gap:3px;backdrop-filter:blur(16px)}
-    .menu-list a{padding:11px 12px;border-radius:11px;color:#527c68;font-size:12px;font-weight:700;transition:.2s}
-    .menu-list a:hover,.menu-list a:focus-visible{background:#edfff4;color:var(--green);outline:none}
+    .main-menu{position:relative;z-index:30}
+    .menu-toggle{appearance:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid #d5efdf;border-radius:15px;background:#ffffffd9;color:var(--green);font:800 12px Vazirmatn;box-shadow:0 7px 20px #328b6410;transition:background .22s,border-color .22s,box-shadow .22s,transform .22s}
+    .menu-toggle:hover{background:#fff;border-color:#a9e5c7;box-shadow:0 10px 25px #328b6418;transform:translateY(-1px)}
+    .menu-toggle[aria-expanded="true"]{background:#eafff3;border-color:#a9e5c7}
+    .menu-icon{width:18px;height:14px;display:inline-flex;flex-direction:column;justify-content:space-between}
+    .menu-icon i{display:block;width:18px;height:2px;border-radius:4px;background:currentColor;transition:transform .25s,opacity .18s}
+    .menu-toggle[aria-expanded="true"] .menu-icon i:first-child{transform:translateY(6px) rotate(45deg)}
+    .menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2){opacity:0}
+    .menu-toggle[aria-expanded="true"] .menu-icon i:last-child{transform:translateY(-6px) rotate(-45deg)}
+    .menu-list{position:absolute;top:calc(100% + 12px);right:0;width:min(270px,calc(100vw - 32px));padding:9px;background:#ffffffed;border:1px solid #d9f0e3;border-radius:20px;box-shadow:0 22px 55px #174f3826;display:grid;gap:4px;backdrop-filter:blur(20px);transform-origin:top right;opacity:0;transform:translateY(-9px) scale(.97);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility .22s}
+    .menu-list.is-open{opacity:1;transform:translateY(0) scale(1);visibility:visible;pointer-events:auto}
+    .menu-list a{padding:12px 13px;border-radius:12px;color:#527c68;font-size:12px;font-weight:700;transition:background .18s,color .18s,transform .18s}
+    .menu-list a:hover,.menu-list a:focus-visible{background:#edfff4;color:var(--green);outline:none;transform:translateX(-2px)}
+    .menu-backdrop{position:fixed;inset:0;z-index:25;background:#123d2c12;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+    .menu-backdrop.is-visible{opacity:1;visibility:visible}
     .by b{color:var(--green);letter-spacing:1px}
     .hero{padding:42px 0 76px;text-align:center;position:relative}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #ccefe0;background:#ffffffa8;padding:8px 15px;border-radius:999px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px;direction:ltr;animation:fadeUp .8s both}
@@ -94,9 +102,11 @@
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="MBQX home"><img class="brand-mark" src="assets/axt-brand-logo.svg" alt="AXT official logo"><span>MBQX<small>MOBILE BEST QUALITY</small></span></a>
     <div class="by">A BRAND BY <b>AXT</b></div>
-    <details class="main-menu">
-      <summary class="menu-toggle"><span class="menu-icon">☰</span> منو</summary>
-      <nav class="menu-list" aria-label="منوی اصلی">
+    <div class="main-menu">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuList">
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>منو</span>
+      </button>
+      <nav class="menu-list" id="menuList" aria-label="منوی اصلی" aria-hidden="true">
         <a href="about.html">درباره MBQX</a>
         <a href="rules.html">قوانین</a>
         <a href="certificate-info.html">گواهی MQX چیست؟</a>
@@ -104,7 +114,7 @@
         <a href="#contact">ارتباطات</a>
         <a href="https://instagram.com/axt.companyxt" target="_blank" rel="noopener noreferrer">اینستاگرام AXT ↗</a>
       </nav>
-    </details>
+    </div>
   </header>
 
   <main>
@@ -170,6 +180,35 @@
   
     <section class="section wrap" id="contact" aria-labelledby="contact-title"><div class="section-head"><div><div class="section-kicker">CONTACT & COMMUNITY</div><h2 id="contact-title">ارتباطات</h2></div><div class="section-note">راه ارتباط با MBQX و خانواده AXT</div></div><div class="year-card" style="min-height:0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><h3 style="margin:0 0 6px">اینستاگرام رسمی AXT</h3><p style="font-size:12px;color:#829d90;margin:0">اخبار، اطلاعیه‌ها و پروژه‌های AXT را دنبال کنید.</p></div><a href="https://instagram.com/axt.companyxt" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:13px;background:#eafff3;color:#16865f;font-weight:900;font-size:13px">◎ @axt.companyxt ↗</a></div></section>
   <footer><div class="wrap foot"><span>© 2026 MBQX. All rights reserved.</span><span class="foot-links"><a href="about.html">درباره</a><a href="rules.html">قوانین</a><a href="certificate-info.html">گواهی MQX</a><a href="faq.html">سوالات متداول</a><a class="admin-entry" href="admin.html">ورود ادمین</a></span><span>Created with care by <strong>AXT</strong></span></div></footer>
+  <script>
+    (() => {
+      const toggle=document.getElementById('menuToggle');
+      const menu=document.getElementById('menuList');
+      if(!toggle||!menu)return;
+      const backdrop=document.createElement('div');
+      backdrop.className='menu-backdrop';
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.append(backdrop);
+      const close=({restoreFocus=false}={})=>{
+        toggle.setAttribute('aria-expanded','false');
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden','true');
+        backdrop.classList.remove('is-visible');
+        if(restoreFocus)toggle.focus();
+      };
+      const open=()=>{
+        toggle.setAttribute('aria-expanded','true');
+        menu.classList.add('is-open');
+        menu.setAttribute('aria-hidden','false');
+        backdrop.classList.add('is-visible');
+      };
+      toggle.addEventListener('click',()=>toggle.getAttribute('aria-expanded')==='true'?close():open());
+      backdrop.addEventListener('click',()=>close());
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true')close({restoreFocus:true})});
+      document.addEventListener('click',e=>{if(toggle.getAttribute('aria-expanded')==='true'&&!e.target.closest('.main-menu'))close()});
+      menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close()));
+    })();
+  </script>
   <script>
     // MBQX annual selection day: December 27, for the following award year.
     const ids = {days:document.getElementById('days'),hours:document.getElementById('hours'),minutes:document.getElementById('minutes'),seconds:document.getElementById('seconds')};
