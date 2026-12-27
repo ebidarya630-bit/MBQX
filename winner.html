@@ -2,7 +2,8 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#effff8"><title>MBQX — برنده سال</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--green:#16865f;--deep:#103f32;--pale:#effff8;--line:#dcefe5}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 5% 0,#d4ffeb,transparent 30%),var(--pale);font-family:Vazirmatn,Tahoma;color:var(--deep)}.wrap{width:min(980px,calc(100% - 32px));margin:auto}.top{height:78px;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;direction:ltr;letter-spacing:2px}.back{color:var(--green);text-decoration:none;font-size:12px;font-weight:800}.hero{text-align:center;padding:35px 0 25px}.tag{font-size:11px;color:var(--green);font-weight:900;letter-spacing:2px;direction:ltr}h1{font-size:clamp(30px,6vw,54px);margin:10px 0}.muted{color:#77958a;font-size:13px;line-height:2}.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 20px 55px #2b815b12;margin:18px 0}.mainimg{width:100%;max-height:520px;object-fit:contain;background:#f6fff9;border-radius:var(--phone-radius,18px)}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:15px}.gallery img{width:100%;height:145px;object-fit:cover;border-radius:14px;background:#f0fff6}.cert{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-radius:20px;background:linear-gradient(120deg,#f3fff8,#e4fff0);border:1px solid #d7f2e2;text-decoration:none}.cert strong{display:block;color:var(--green);font-size:17px}.cert small{display:block;color:#77958a;margin-top:6px}.cert .arrow{font-size:25px;color:var(--green)}.empty{text-align:center;padding:70px 20px}.footer{text-align:center;color:#91aa9e;font-size:11px;padding:35px}
-</style></head><body><header class="wrap top"><a class="logo" href="index.html">MBQX</a><a class="back" href="index.html">بازگشت ↗</a></header><main class="wrap"><section id="content" class="empty"><div class="tag">OFFICIAL YEARLY WINNER</div><h1>در حال دریافت اطلاعات...</h1></section></main><footer class="footer">© MBQX · A BRAND BY AXT</footer>
+</style>  <link rel="stylesheet" href="assets/mbqx-responsive.css">
+</head><body><header class="wrap top"><a class="logo" href="index.html">MBQX</a><a class="back" href="index.html">بازگشت ↗</a></header><main class="wrap"><section id="content" class="empty"><div class="tag">OFFICIAL YEARLY WINNER</div><h1>در حال دریافت اطلاعات...</h1></section></main><footer class="footer">© MBQX · A BRAND BY AXT</footer>
 <script type="module">
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';import{MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY,MBQX_ASSET_BUCKET}from'./mbqx-config.js';
 const db=createClient(MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY),params=new URLSearchParams(location.search),year=params.get('year'),category=params.get('category'),root=document.getElementById('content');
@@ -28,4 +29,5 @@ else{
   }
  }
 }
-</script></body></html>
+</script>  <script src="assets/mbqx-language.js"></script>
+</body></html>
