@@ -152,16 +152,16 @@
     <div class="section-note">۱۰ عنوان رسمی انتخاب سالانه</div>
   </div>
   <div class="award-grid">
-    <article class="award-card"><span>01</span><h3>بهترین فیلم‌برداری</h3></article>
-    <article class="award-card"><span>02</span><h3>بهترین گوشی تاشو</h3></article>
-    <article class="award-card featured"><span>03 · GRAND AWARD</span><h3>بهترین گوشی سال</h3><p>جایزه اصلی MBQX</p></article>
-    <article class="award-card"><span>04</span><h3>زیباترین گوشی</h3></article>
-    <article class="award-card"><span>05</span><h3>بهترین عکاسی</h3></article>
-    <article class="award-card"><span>06</span><h3>بزرگ‌ترین نمایشگر</h3></article>
-    <article class="award-card"><span>07</span><h3>بهترین باتری</h3></article>
-    <article class="award-card"><span>08</span><h3>کمترین تغییر نسبت به نسل قبل</h3></article>
-    <article class="award-card"><span>09</span><h3>بیشترین تغییر نسبت به نسل قبل</h3></article>
-    <article class="award-card"><span>10</span><h3>اقتصادی‌ترین و بهترین ارزش خرید</h3></article>
+    <a class="award-card" data-category="best_videography" href="winner.html?year=2026&amp;category=best_videography"><span>01</span><h3>بهترین فیلم‌برداری</h3></a>
+    <a class="award-card" data-category="best_foldable" href="winner.html?year=2026&amp;category=best_foldable"><span>02</span><h3>بهترین گوشی تاشو</h3></a>
+    <a class="award-card" data-category="most_beautiful" href="winner.html?year=2026&amp;category=most_beautiful"><span>03</span><h3>زیباترین گوشی</h3></a>
+    <a class="award-card" data-category="best_photography" href="winner.html?year=2026&amp;category=best_photography"><span>04</span><h3>بهترین عکاسی</h3></a>
+    <a class="award-card" data-category="best_large_display" href="winner.html?year=2026&amp;category=best_large_display"><span>05</span><h3>بهترین گوشی با نمایشگر بزرگ</h3></a>
+    <a class="award-card" data-category="best_battery" href="winner.html?year=2026&amp;category=best_battery"><span>06</span><h3>بهترین باتری</h3></a>
+    <a class="award-card" data-category="least_generation_change" href="winner.html?year=2026&amp;category=least_generation_change"><span>07</span><h3>کمترین تغییر نسبت به نسل قبل</h3></a>
+    <a class="award-card" data-category="most_generation_change" href="winner.html?year=2026&amp;category=most_generation_change"><span>08</span><h3>بیشترین تغییر نسبت به نسل قبل</h3></a>
+    <a class="award-card" data-category="best_value" href="winner.html?year=2026&amp;category=best_value"><span>09</span><h3>اقتصادی‌ترین و بهترین ارزش خرید</h3></a>
+    <a class="award-card featured" data-category="phone_of_year" href="winner.html?year=2026&amp;category=phone_of_year"><span>10 · GRAND AWARD</span><h3>بهترین گوشی سال</h3><p>جایزه اصلی MBQX</p></a>
   </div>
 </section>
 <section class="section magazine-section wrap" id="magazines"><div class="section-head"><div><div class="section-kicker">MBQX EDITORIAL</div><h2>مجله‌های MBQX</h2></div><div class="section-note">دانش، بررسی و دنیای موبایل</div></div><div class="mag-slider" id="magazineSlider" aria-label="اسلایدر مجله‌های MBQX"><div class="mag-empty">در حال بارگذاری مجله‌ها...</div></div></section>
@@ -203,20 +203,20 @@
     import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
     import {MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY} from './mbqx-config.js';
     const db=createClient(MBQX_SUPABASE_URL,MBQX_SUPABASE_PUBLISHABLE_KEY);
-    const {data}=await db.from('mbqx_winners').select('year,phone_brand,phone_model').eq('published',true);
-    for(const w of data||[]){
-      const old=document.querySelector('[data-year="'+w.year+'"]');
-      if(!old) continue;
-      const card=document.createElement('a');
-      card.className='year-card archive-link';card.dataset.year=w.year;card.href='winner.html?year='+w.year;
+    const {data:winners}=await db.from('mbqx_winners').select('year,award_category,phone_brand,phone_model').eq('published',true);
+    const byYear=new Map();
+    for(const w of winners||[]){byYear.set(w.year,(byYear.get(w.year)||0)+1);}
+    for(const [year,count] of byYear){
+      const old=document.querySelector('[data-year="'+year+'"]');if(!old)continue;
+      const card=document.createElement('a');card.className='year-card archive-link';card.dataset.year=year;card.href='winner.html?year='+year;
       const top=document.createElement('div');top.className='year-top';
-      const year=document.createElement('span');year.className='year';year.textContent=w.year;
-      const badge=document.createElement('span');badge.className='status';badge.textContent='برنده اعلام شد';
-      top.append(year,badge);
-      const title=document.createElement('h3');title.textContent=w.phone_brand+' '+w.phone_model;
-      const note=document.createElement('p');note.textContent='مشاهده پرونده رسمی و گواهی MBQX';
-      card.append(top,title,note);old.replaceWith(card);
+      const y=document.createElement('span');y.className='year';y.textContent=year;
+      const badge=document.createElement('span');badge.className='status';badge.textContent=count+' جایزه ثبت‌شده';
+      top.append(y,badge);const title=document.createElement('h3');title.textContent='جوایز گوشی‌های سال '+year;
+      const note=document.createElement('p');note.textContent='مشاهده برنده‌ها و گواهی‌های رسمی MBQX';card.append(top,title,note);old.replaceWith(card);
     }
+    const categoryNames={best_videography:'بهترین فیلم‌برداری',best_foldable:'بهترین گوشی تاشو',most_beautiful:'زیباترین گوشی',best_photography:'بهترین عکاسی',best_large_display:'بهترین گوشی با نمایشگر بزرگ',best_battery:'بهترین باتری',least_generation_change:'کمترین تغییر نسبت به نسل قبل',most_generation_change:'بیشترین تغییر نسبت به نسل قبل',best_value:'اقتصادی‌ترین و بهترین ارزش خرید',phone_of_year:'بهترین گوشی سال'};
+    for(const w of winners||[]){const card=document.querySelector('.award-card[data-category="'+w.award_category+'"]');if(!card)continue;const p=document.createElement('p');p.textContent=w.phone_brand+' '+w.phone_model;card.append(p);card.href='winner.html?year='+w.year+'&category='+encodeURIComponent(w.award_category);}
     const slider=document.getElementById('magazineSlider');
     const {data:magazines}=await db.from('mbqx_magazines').select('id,title,magazine_code,description,cover_image_path').eq('published',true).order('created_at',{ascending:false});
     slider.replaceChildren();
